@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 
 const jobs = [
@@ -14,12 +13,12 @@ const features = [
     description: "Find roles by keyword and location, so you can focus on opportunities that suit you.",
   },
   {
-    icon: "▣",
+    icon: "🗎",
     title: "Simple applications",
     description: "Bring your experience together in one profile and take the next step with confidence.",
   },
   {
-    icon: "▱",
+    icon: "💼︎",
     title: "Career opportunities",
     description: "Explore different companies, roles and ways of working to discover your next chapter.",
   },
@@ -44,7 +43,7 @@ const steps = [
 ];
 
 const SectionLabel = ({ children }) => (
-  <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[2px] text-[#817184]">
+  <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[2px] text-[#64748B]">
     {children}
   </span>
 );
@@ -67,11 +66,11 @@ function Home() {
   };
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-white font-[Arial,Helvetica,sans-serif] text-[#340b3c]">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#F8FAFC] font-[Arial,Helvetica,sans-serif] text-[#0F172A]">
 
       {/* HERO */}
 
-      <section id="home" className="bg-[#51005e] text-white">
+      <section id="home" className="bg-[#0F172A] text-white">
 
         <div className="mx-auto max-w-[1800px] px-6 sm:px-10 lg:px-[3.1%]">
 
@@ -100,7 +99,7 @@ function Home() {
 
               <button
                 onClick={() => goTo("/register")}
-                className="rounded-lg bg-white px-5 py-3 text-[14px] font-semibold text-[#51005e] transition hover:bg-[#eee1f0]"
+                className="rounded-lg bg-white px-5 py-3 text-[14px] font-semibold text-[#1D4ED8] transition hover:bg-[#DBEAFE]"
               >
                 Register
               </button>
@@ -114,7 +113,7 @@ function Home() {
 
             <div>
 
-              <span className="mb-7 block text-[13px] font-semibold tracking-[1.5px] text-[#e4cce8]">
+              <span className="mb-7 block text-[13px] font-semibold tracking-[1.5px] text-[#FFFFFF]">
                 YOUR NEXT CHAPTER STARTS HERE
               </span>
 
@@ -124,7 +123,7 @@ function Home() {
                 Build your future.
               </h1>
 
-              <p className="mt-7 max-w-[850px] text-[16px] leading-[1.8] text-[#e5d9e8] sm:text-[18px]">
+              <p className="mt-7 max-w-[850px] text-[16px] leading-[1.8] text-[#FFFFFF] sm:text-[18px]">
                 Welcome to CareerConnect. Discover opportunities that match your skills,
                 connect with employers and take the next step in your career.
               </p>
@@ -133,9 +132,9 @@ function Home() {
 
             {/* HERO CARD */}
 
-            <div className="w-full rounded-[20px] bg-[#f3eaf5] p-7 text-[#51005e] shadow-lg sm:p-9 lg:max-w-[650px] lg:justify-self-end">
+            <div className="w-full rounded-[20px] bg-white p-7 text-[#0F172A] shadow-lg sm:p-9 lg:max-w-[650px] lg:justify-self-end">
 
-              <span className="text-[12px] font-semibold tracking-[1px] text-[#827687]">
+              <span className="text-[12px] font-semibold tracking-[1px] text-[#64748B]">
                 MADE FOR YOUR NEXT MOVE
               </span>
 
@@ -147,20 +146,20 @@ function Home() {
 
               <div className="mt-8 flex items-center gap-5 rounded-[15px] bg-white px-6 py-6">
 
-                <span className="text-[25px] text-[#77627b]">▣</span>
+                <span className="text-[25px] text-[#64748B]">💼︎</span>
 
                 <div>
                   <h3 className="text-[16px] font-bold">
                     Explore what's next
                   </h3>
-                  <p className="mt-3 text-[14px] text-[#817184]">
+                  <p className="mt-3 text-[14px] text-[#64748B]">
                     Design · Technology · Business
                   </p>
                 </div>
 
               </div>
 
-              <p className="mt-7 text-[14px] text-[#827687]">
+              <p className="mt-7 text-[14px] text-[#64748B]">
                 Your skills. Your ambitions. Your next chapter.
               </p>
 
@@ -173,9 +172,9 @@ function Home() {
 
             <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_1fr_auto]">
 
-              <div className="flex min-h-[88px] items-center gap-5 rounded-[12px] bg-[#f3edf5] px-6">
+              <div className="flex min-h-[88px] items-center gap-5 rounded-[12px] bg-[#F8FAFC] px-6">
 
-                <span className="text-[26px] text-[#51005e]">⌕</span>
+                <span className="text-[26px] text-[#0F172A]">⌕</span>
 
                 <div className="min-w-0 flex-1">
                   <input
@@ -183,18 +182,18 @@ function Home() {
                     onChange={(e) => setKeyword(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                     placeholder="Job title or keyword"
-                    className="w-full bg-transparent text-[15px] text-[#340b3c] outline-none placeholder:text-[#817184]"
+                    className="w-full bg-transparent text-[15px] text-[#0F172A] outline-none placeholder:text-[#64748B]"
                   />
-                  <small className="mt-2 block text-[13px] text-[#918895]">
+                  <small className="mt-2 block text-[13px] text-[#64748B]">
                     e.g. UI/UX Designer
                   </small>
                 </div>
 
               </div>
 
-              <div className="flex min-h-[88px] items-center gap-5 rounded-[12px] bg-[#f3edf5] px-6">
+              <div className="flex min-h-[88px] items-center gap-5 rounded-[12px] bg-[#F8FAFC] px-6">
 
-                <span className="text-[25px] text-[#77627b]">⌖</span>
+                <span className="text-[25px] text-[#64748B]">⌖</span>
 
                 <div className="min-w-0 flex-1">
                   <input
@@ -202,9 +201,9 @@ function Home() {
                     onChange={(e) => setLocation(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                     placeholder="Location"
-                    className="w-full bg-transparent text-[15px] text-[#340b3c] outline-none placeholder:text-[#817184]"
+                    className="w-full bg-transparent text-[15px] text-[#0F172A] outline-none placeholder:text-[#64748B]"
                   />
-                  <small className="mt-2 block text-[13px] text-[#918895]">
+                  <small className="mt-2 block text-[13px] text-[#64748B]">
                     City or remote
                   </small>
                 </div>
@@ -213,7 +212,7 @@ function Home() {
 
               <button
                 onClick={handleSearch}
-                className="min-h-[70px] rounded-[12px] bg-[#51005e] px-9 text-[15px] font-semibold text-white transition hover:bg-[#720080]"
+                className="min-h-[70px] rounded-[12px] bg-[#1D4ED8] px-9 text-[15px] font-semibold text-white transition hover:bg-[#1E40AF]"
               >
                 Find Jobs
               </button>
@@ -278,7 +277,7 @@ function Home() {
 
       {/* FEATURES */}
 
-      <section className="bg-[#f3edf5]">
+      <section className="bg-[#F8FAFC]">
 
         <div className="mx-auto max-w-[1800px] px-6 py-20 sm:px-10 lg:px-[5%] lg:py-24">
 
@@ -297,7 +296,7 @@ function Home() {
                 key={feature.title}
                 className="min-h-[220px] rounded-[18px] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8"
               >
-                <div className="mb-7 grid h-12 w-12 place-items-center rounded-[10px] bg-[#f3edf5] text-[25px] text-[#51005e]">
+                <div className="mb-7 grid h-12 w-12 place-items-center rounded-[10px] bg-[#F8FAFC] text-[25px] text-[#1D4ED8]">
                   {feature.icon}
                 </div>
 
@@ -335,7 +334,7 @@ function Home() {
               </p>
             </div>
 
-            <a href="/browse-jobs" className="text-[14px] font-semibold text-[#51005e] no-underline hover:underline">
+            <a href="/browse-jobs" className="text-[14px] font-semibold text-[#1D4ED8] no-underline hover:underline">
               Explore opportunities →
             </a>
 
@@ -346,10 +345,10 @@ function Home() {
             {jobs.map((job) => (
               <article
                 key={job.title}
-                className="rounded-[16px] border border-[#e9e1eb] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8"
+                className="rounded-[16px] border border-[#E2E8F0] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8"
               >
 
-                <span className="inline-block rounded-full bg-[#f3edf5] px-4 py-2 text-[12px] font-semibold text-[#51005e]">
+                <span className="inline-block rounded-full bg-[#DBEAFE] px-4 py-2 text-[12px] font-semibold text-[#1D4ED8]">
                   {job.type}
                 </span>
 
@@ -362,13 +361,13 @@ function Home() {
                 </p>
 
                 <div className="mt-7 text-[13px] text-[#777]">
-                  <span className="mr-2 text-[#51005e]">⌖</span>
+                  <span className="mr-2 text-[#1D4ED8]">⌖</span>
                   {job.location}
                 </div>
 
                 <button
                   onClick={() => goTo("/browse-jobs")}
-                  className="mt-8 w-full rounded-[9px] bg-[#51005e] py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#720080]"
+                  className="mt-8 w-full rounded-[9px] bg-[#1D4ED8] py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#1E40AF]"
                 >
                   View Details →
                 </button>
@@ -382,7 +381,7 @@ function Home() {
 
       {/* HOW IT WORKS */}
 
-      <section className="bg-[#f3edf5]">
+      <section className="bg-[#F8FAFC]">
 
         <div className="mx-auto max-w-[1800px] px-6 py-20 sm:px-10 lg:px-[5%] lg:py-24">
 
@@ -399,7 +398,7 @@ function Home() {
             {steps.map((step) => (
               <article key={step.number} className="px-3">
 
-                <span className="mb-6 grid h-12 w-12 place-items-center rounded-full bg-[#e8d7ed] text-[14px] font-bold text-[#51005e]">
+                <span className="mb-6 grid h-12 w-12 place-items-center rounded-full bg-[#DBEAFE] text-[14px] font-bold text-[#1D4ED8]">
                   {step.number}
                 </span>
 
@@ -420,7 +419,7 @@ function Home() {
 
       {/* FOOTER */}
 
-      <footer id="contact" className="bg-[#51005e] text-white">
+      <footer id="contact" className="bg-[#0F172A] text-white">
 
         <div className="mx-auto max-w-[1800px] px-6 pt-16 pb-8 sm:px-10 lg:px-[5%] lg:pt-20">
 
