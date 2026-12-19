@@ -51,6 +51,8 @@ const SectionLabel = ({ children }) => (
 function Home() {
   const [keyword, setKeyword] = useState("");
   const [location, setLocation] = useState("");
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [registerOpen, setRegisterOpen] = useState(false);
 
   const goTo = (path) => {
     window.location.href = path;
@@ -64,6 +66,19 @@ function Home() {
 
     window.location.href = `/browse-jobs?${params.toString()}`;
   };
+
+  // close dropdowns on outside click
+  React.useEffect(() => {
+    const close = () => {
+      setLoginOpen(false);
+      setRegisterOpen(false);
+    };
+    if (loginOpen || registerOpen) {
+      document.addEventListener("click", close);
+      return () => document.removeEventListener("click", close);
+    }
+  }, [loginOpen, registerOpen]);
+
 
   return (
     <main className="min-h-screen w-full overflow-x-hidden bg-[#F8FAFC] font-[Arial,Helvetica,sans-serif] text-[#0F172A]">
@@ -90,22 +105,87 @@ function Home() {
                 <a href="#contact" className="text-[15px] text-white no-underline hover:text-white/70">Contact Us</a>
               </div>
 
-              <button
-                onClick={() => goTo("/login")}
-                className="rounded-lg border border-white/50 px-5 py-3 text-[14px] font-medium text-white transition hover:bg-white/10"
-              >
-                Login
-              </button>
+              {/* Login dropdown */}
+              <div className="relative" onClick={(e) => e.stopPropagation()}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoginOpen((v) => !v);
+                    setRegisterOpen(false);
+                  }}
+                  className="flex items-center gap-2 rounded-lg border border-white/50 px-5 py-3 text-[14px] font-medium text-white transition hover:bg-white/10"
+                >
+                  Login
+                  <span className="text-[10px] opacity-80">{loginOpen ? "▲" : "▼"}</span>
+                </button>
+                {loginOpen && (
+                  <div className="absolute right-0 top-full z-50 mt-2 min-w-[220px] overflow-hidden rounded-xl border border-white/10 bg-[#0F172A] shadow-xl">
+                    <button
+                      type="button"
+                      onClick={() => goTo("/login")}
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] text-white transition hover:bg-white/10"
+                    >
+                      <span className="text-[16px]">◎</span>
+                      Welcome Back
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => goTo("/login?role=job-seeker")}
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] text-white transition hover:bg-white/10"
+                    >
+                      <span className="text-[16px]">⌕</span>
+                      Job Seeker
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => goTo("/login?role=employer")}
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] text-white transition hover:bg-white/10"
+                    >
+                      <span className="text-[16px]">▤</span>
+                      Company / Enterprise
+                    </button>
+                  </div>
+                )}
+              </div>
 
-              <button
-                onClick={() => goTo("/register")}
-                className="rounded-lg bg-white px-5 py-3 text-[14px] font-semibold text-[#1D4ED8] transition hover:bg-[#DBEAFE]"
-              >
-                Register
-              </button>
+              {/* Register dropdown */}
+              <div className="relative" onClick={(e) => e.stopPropagation()}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRegisterOpen((v) => !v);
+                    setLoginOpen(false);
+                  }}
+                  className="flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-[14px] font-semibold text-[#1D4ED8] transition hover:bg-[#DBEAFE]"
+                >
+                  Register
+                  <span className="text-[10px] opacity-70">{registerOpen ? "▲" : "▼"}</span>
+                </button>
+                {registerOpen && (
+                  <div className="absolute right-0 top-full z-50 mt-2 min-w-[200px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+                    <button
+                      type="button"
+                      onClick={() => goTo("/register?role=job-seeker")}
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] text-[#0F172A] transition hover:bg-slate-50"
+                    >
+                      <span className="text-[16px]">⌕</span>
+                      Job Seeker
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => goTo("/register?role=employer")}
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] text-[#0F172A] transition hover:bg-slate-50"
+                    >
+                      <span className="text-[16px]">▤</span>
+                      Employer
+                    </button>
+                  </div>
+                )}
+              </div>
 
             </div>
           </nav>
+
 
           {/* HERO CONTENT */}
 
